@@ -28,7 +28,7 @@ public class LecternSpreadMenu extends LecternMenu {
         this.lecternPos = lecternPos;
     }
 
-    public static LecternSpreadMenu fromNetwork(int id, Inventory inventory, Lectern.Data data) {
+    public static LecternSpreadMenu fromNetwork(int id, Inventory inventory, Lectern.MenuData data) {
         return new LecternSpreadMenu(id, new SimpleContainer(data.book()), new SimpleContainerData(1), data.pos());
     }
 

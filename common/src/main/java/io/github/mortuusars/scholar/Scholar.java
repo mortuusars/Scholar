@@ -2,6 +2,8 @@ package io.github.mortuusars.scholar;
 
 import com.google.common.base.Preconditions;
 import com.mojang.logging.LogUtils;
+import io.github.mortuusars.mortaar.Register;
+import io.github.mortuusars.mortaar.Registrar;
 import io.github.mortuusars.scholar.menu.Lectern;
 import io.github.mortuusars.scholar.menu.LecternSpreadBookEditMenu;
 import io.github.mortuusars.scholar.menu.LecternSpreadMenu;
@@ -27,6 +29,8 @@ public class Scholar {
     public static final String ID = "scholar";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    public static final Registrar REGISTRAR = Register.registrar(ID);
+
     public static Identifier identifier(String path) {
         return Identifier.fromNamespaceAndPath(Scholar.ID, path);
     }
@@ -42,11 +46,11 @@ public class Scholar {
     }
 
     public static class DataComponents {
-        public static final DataComponentType<Integer> BOOKMARK = Register.dataComponentType("bookmark",
+        public static final DataComponentType<Integer> BOOKMARK = REGISTRAR.dataComponentType("bookmark",
               b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.INT));
-        public static final DataComponentType<Unit> BOOK_OPEN = Register.dataComponentType("book_open",
+        public static final DataComponentType<Unit> BOOK_OPEN = REGISTRAR.dataComponentType("book_open",
               b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
-        public static final DataComponentType<Unit> BOOK_GOLDEN = Register.dataComponentType("book_golden",
+        public static final DataComponentType<Unit> BOOK_GOLDEN = REGISTRAR.dataComponentType("book_golden",
               b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
         static void init() { }
@@ -54,9 +58,9 @@ public class Scholar {
 
     public static class MenuTypes {
         public static final Supplier<MenuType<LecternSpreadMenu>> LECTERN_SPREAD_BOOK_VIEW =
-              Register.menuType("lectern_spread_book_view", LecternSpreadMenu::fromNetwork, Lectern.Data.STREAM_CODEC);
+              REGISTRAR.menuType("lectern_spread_book_view", LecternSpreadMenu::fromNetwork, Lectern.MenuData.STREAM_CODEC);
         public static final Supplier<MenuType<LecternSpreadBookEditMenu>> LECTERN_SPREAD_BOOK_EDIT =
-              Register.menuType("lectern_spread_book_edit", LecternSpreadBookEditMenu::fromNetwork, Lectern.Data.STREAM_CODEC);
+              REGISTRAR.menuType("lectern_spread_book_edit", LecternSpreadBookEditMenu::fromNetwork, Lectern.MenuData.STREAM_CODEC);
 
         static void init() { }
     }
@@ -75,7 +79,7 @@ public class Scholar {
             Preconditions.checkState(category != null && !category.isEmpty(), "'category' should not be empty.");
             Preconditions.checkState(key != null && !key.isEmpty(), "'key' should not be empty.");
             String path = category + "." + key;
-            return Register.soundEvent(path, () -> SoundEvent.createVariableRangeEvent(Scholar.identifier(path)));
+            return REGISTRAR.soundEvent(path, () -> SoundEvent.createVariableRangeEvent(Scholar.identifier(path)));
         }
 
         static void init() {}

@@ -7,11 +7,12 @@ import io.github.mortuusars.scholar.client.gui.widget.textbox.text.Formatting;
 import io.github.mortuusars.scholar.client.util.Pos2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -163,7 +164,7 @@ public class FormattingToolbar {
         return getTextBox().isFocused() && getTextBox().getEditor().isSelecting();
     }
 
-    public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphicsExtractor graphics) {
         if (!isVisible() || !shouldShow()) return;
 
         @Nullable FormattingButton hoveredButton = null;
@@ -176,7 +177,7 @@ public class FormattingToolbar {
                 vOffset = button.area.getHeight();
             }
 
-            if (hoveredButton == null && button.isHovering(mouseX - x, mouseY - y)) {
+            if (hoveredButton == null && button.isHovering(graphics.mouseX() - x, graphics.mouseY() - y)) {
                 hoveredButton = button;
 
                 if (!button.disabled()) {
@@ -184,7 +185,7 @@ public class FormattingToolbar {
                 }
             }
 
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + button.area.getX(), y + button.area.getY(),
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + button.area.getX(), y + button.area.getY(),
                     button.uv.x, button.uv.y + vOffset,
                   button.area.getWidth(), button.area.getHeight(), 256, 256);
         }
@@ -193,7 +194,7 @@ public class FormattingToolbar {
             MutableComponent component = Component.translatable(
                             "gui.scholar.formatting." + hoveredButton.formatting.getName())
                     .append(" §8" + HOTKEYS.getOrDefault(hoveredButton.formatting.getChar(), ""));
-            graphics.setTooltipForNextFrame(Minecraft.getInstance().font, component, mouseX, mouseY + 20);
+            graphics.setTooltipForNextFrame(Minecraft.getInstance().font, component, graphics.mouseX(), graphics.mouseY() + 20);
         }
     }
 
@@ -208,13 +209,13 @@ public class FormattingToolbar {
             for (FormattingButton formattingButton : buttons) {
                 if (formattingButton.isHovering((int) (event.x() - x), (int) (event.y() - y))) {
                     Minecraft.getInstance().getSoundManager().play(
-                            SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1, 0.1f));
+                            SimpleSoundInstance.forUI(Holder.direct(SoundEvents.UI_BUTTON_CLICK.value()), 1, 0.1f));
 
                     if (getTextBox().getEditor().applyFormatting(Formatting.of(formattingButton.formatting()))) {
                         SoundEvent sound = formattingButton.formatting().isColor()
                               ? Scholar.SoundEvents.INK.get()
                               : Scholar.SoundEvents.SCRIBBLE.get();
-                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1, 0.3f));
+                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), 1, 0.3f));
                     }
 
                     return true;

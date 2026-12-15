@@ -59,8 +59,8 @@ public class InHandSpreadBookEditScreen extends SpreadBookEditScreen {
     protected void updateButtons() {
         super.updateButtons();
         int bookmarkedSpread = bookStack.getOrDefault(Scholar.DataComponents.BOOKMARK, 0) / 2;
-        bookmarkButton.visible = currentSpread != 0 || bookmarkedSpread != 0;
-        if (bookmarkButton.visible) {
+        bookmarkButton.setVisible(currentSpread != 0 || bookmarkedSpread != 0);
+        if (bookmarkButton.isVisible()) {
             boolean isAtBookmarkedSpread = bookmarkedSpread == currentSpread;
             bookmarkButton.setExpanded(isAtBookmarkedSpread);
 

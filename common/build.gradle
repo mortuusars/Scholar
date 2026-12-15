@@ -16,6 +16,8 @@ dependencies {
     // Do NOT use other classes from Fabric Loader.
     implementation("net.fabricmc:fabric-loader:$rootProject.fabric_loader_version")
 
+    compileOnly("io.github.mortuusars.mortaar:mortaar-${minecraft_version}-common:${mortaar_version}")
+
     api("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${forge_config_api_port_version}")
     compileOnlyApi("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 

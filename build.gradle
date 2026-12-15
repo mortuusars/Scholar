@@ -12,6 +12,16 @@ architectury {
 allprojects {
     group = project.mod_maven_group
     version = project.mod_version
+
+    tasks.withType(PublishToMavenRepository)
+            .configureEach {
+                dependsOn(rootProject.tasks.named("checkProjectAndChangelogVersion"))
+            }
+
+    tasks.withType(PublishToMavenLocal)
+            .configureEach {
+                dependsOn(rootProject.tasks.named("checkProjectAndChangelogVersion"))
+            }
 }
 
 subprojects {
@@ -255,6 +265,21 @@ task printLatestVersionChangelog {
     }
 }
 
+def checkProjectAndChangelogVersion = tasks.register("checkProjectAndChangelogVersion") {
+    doLast {
+        def modVersion = providers.gradleProperty("mod_version").get()
+        def changelogVersion = project.ext.changelog
+                ? (project.ext.changelog =~ /^##\s+(\S+)/)[0][1]
+                : null
+
+        if (changelogVersion != modVersion) {
+            throw new GradleException("Project and latest changelog version do not match! Fix the versions before publishing."
+                    + "\nCHANGELOG.md: '${changelogVersion ?: "no version heading"}'"
+                    + "\ngradle.properties: ${modVersion}.") as Throwable
+        }
+    }
+}
+
 publishMods {
     changelog = project.ext.changelog
     type = STABLE
@@ -312,4 +337,8 @@ publishMods {
         requires("fabric-api")
         requires("forge-config-api-port")
     }
+}
+
+tasks.named("publishMods") {
+    dependsOn(rootProject.tasks.named("checkProjectAndChangelogVersion"))
 }

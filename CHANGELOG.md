@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.13 - 2026-12-15
+- Port to 26.4
+
 ## 1.2.13 - 2026-11-22
 - Fixed word selection (with double-click) not working correctly with complex emojis (thanks _MayonnaiseOG_)
 

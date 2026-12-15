@@ -9,14 +9,15 @@ import io.github.mortuusars.scholar.client.gui.widget.textbox.TextBox;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -140,8 +141,8 @@ public abstract class SpreadBookScreen extends Screen {
     }
 
     protected void updateButtons() {
-        prevPageButton.visible = currentSpread > 0;
-        nextPageButton.visible = currentSpread < getSpreadCount() - 1;
+        prevPageButton.setVisible(currentSpread > 0);
+        nextPageButton.setVisible(currentSpread < getSpreadCount() - 1);
     }
 
     protected void toggleBookTools() {
@@ -216,13 +217,13 @@ public abstract class SpreadBookScreen extends Screen {
     }
 
     public boolean setPage(int pageIndex) {
-        pageIndex = Mth.clamp(pageIndex, 0, Math.max(0, getPageCount() - 1));
+        pageIndex = Math.clamp(pageIndex, 0, Math.max(0, getPageCount() - 1));
         int spreadIndex = pageIndex / 2;
         return setSpread(spreadIndex);
     }
 
     public boolean setSpread(int spreadIndex) {
-        spreadIndex = Mth.clamp(spreadIndex, 0, Math.max(0, getSpreadCount() - 1));
+        spreadIndex = Math.clamp(spreadIndex, 0, Math.max(0, getSpreadCount() - 1));
         if (spreadIndex != this.currentSpread) {
             this.currentSpread = spreadIndex;
             return true;
@@ -233,34 +234,34 @@ public abstract class SpreadBookScreen extends Screen {
 
     // -- Render
 
-    protected void extractBook(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractBook(@NotNull GuiGraphicsExtractor graphics) {
         // Cover
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos, topPos,
+        graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos, topPos,
               0, 0, BOOK_WIDTH, BOOK_HEIGHT, 512, 512, getTintColor());
 
         // Paper
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos, topPos,
+        graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos, topPos,
               0, BOOK_HEIGHT, BOOK_WIDTH, BOOK_HEIGHT, 512, 512);
     }
 
-    protected void extractPageNumbers(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, int currentSpread) {
-        extractLeftPageNumber(graphics, mouseX, mouseY, partialTick, currentSpread, pageNumbersColor);
-        extractRightPageNumber(graphics, mouseX, mouseY, partialTick, currentSpread, pageNumbersColor);
+    protected void extractPageNumbers(GuiGraphicsExtractor graphics, int currentSpread) {
+        extractLeftPageNumber(graphics, currentSpread, pageNumbersColor);
+        extractRightPageNumber(graphics, currentSpread, pageNumbersColor);
     }
 
-    protected void extractLeftPageNumber(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int currentSpread, int color) {
+    protected void extractLeftPageNumber(GuiGraphicsExtractor guiGraphics, int currentSpread, int color) {
         String leftPageNumber = Integer.toString(currentSpread * 2 + 1);
         guiGraphics.text(font, leftPageNumber, leftPos + 71 + (8 - font.width(leftPageNumber) / 2),
               topPos + 157, color, false);
     }
 
-    protected void extractRightPageNumber(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int currentSpread, int color) {
+    protected void extractRightPageNumber(GuiGraphicsExtractor guiGraphics, int currentSpread, int color) {
         String rightPageNumber = Integer.toString(currentSpread * 2 + 2);
         guiGraphics.text(font, rightPageNumber, leftPos + 209 + (8 - font.width(rightPageNumber) / 2),
               topPos + 157, color, false);
     }
 
-    protected void extractTools(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractTools(GuiGraphicsExtractor guiGraphics) {
     }
 
     // -- Input
@@ -357,17 +358,17 @@ public abstract class SpreadBookScreen extends Screen {
 
     protected void playButtonClickSound(float volume, float pitch) {
         Minecraft.getInstance().getSoundManager().play(
-              SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), pitch, volume));
+              SimpleSoundInstance.forUI(Holder.direct(SoundEvents.UI_BUTTON_CLICK.value()), pitch, volume));
     }
 
     protected void playButtonClickSound(float pitch) {
         Minecraft.getInstance().getSoundManager().play(
-              SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), pitch, 0.3f));
+              SimpleSoundInstance.forUI(Holder.direct(SoundEvents.UI_BUTTON_CLICK.value()), pitch, 0.3f));
     }
 
     protected void playButtonClickSound() {
         Minecraft.getInstance().getSoundManager().play(
-              SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1, 0.3f));
+              SimpleSoundInstance.forUI(Holder.direct(SoundEvents.UI_BUTTON_CLICK.value()), 1, 0.3f));
     }
 
     protected void playPageTurnSound(float volume, float pitch) {

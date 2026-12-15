@@ -1,6 +1,7 @@
 package io.github.mortuusars.scholar.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import io.github.mortuusars.scholar.Config;
 import io.github.mortuusars.scholar.Scholar;
 import io.github.mortuusars.scholar.network.fabric.FabricC2SPackets;
@@ -9,10 +10,8 @@ import io.github.mortuusars.scholar.world.entity.Reading;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.*;
-import net.neoforged.fml.config.ModConfig;
 import org.jetbrains.annotations.Nullable;
 
 public class ScholarFabric implements ModInitializer {
@@ -21,7 +20,7 @@ public class ScholarFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ConfigRegistry.INSTANCE.register(Scholar.ID, ModConfig.Type.COMMON, Config.Common.SPEC);
+        ConfigRegistry.INSTANCE.register(Scholar.ID, ModConfig.Type.LOCAL, Config.Common.SPEC);
         ConfigRegistry.INSTANCE.register(Scholar.ID, ModConfig.Type.CLIENT, Config.Client.SPEC);
 
         Scholar.init();

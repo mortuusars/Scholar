@@ -1,7 +1,7 @@
 package io.github.mortuusars.scholar.mixin.lectern;
 
 import io.github.mortuusars.scholar.mixin.BlockEntityParentMixin;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -29,7 +29,7 @@ public abstract class LecternBlockEntityMixin extends BlockEntityParentMixin {
     }
 
     @Override
-    protected CompoundTag onGetUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+    protected CompoundTag onGetUpdateTag(CompoundTag tag, HolderGetter.Provider registries) {
         CompoundTag data = saveCustomOnly(registries);
         if (book.isEmpty()) {
             // Empty tag (if book is removed) does not trigger the loadAdditional method on the client block entity,

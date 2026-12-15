@@ -11,13 +11,14 @@ import io.github.mortuusars.scholar.client.gui.widget.textbox.TextBox;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -155,7 +156,7 @@ public class BookSigningScreen extends Screen {
     }
 
     protected void updateButtons() {
-        authorTextBox.visible = Config.Common.BOOK_CHANGEABLE_AUTHOR.get();
+        authorTextBox.setVisible(Config.Common.BOOK_CHANGEABLE_AUTHOR.get());
         authorTextBox.active = Config.Common.BOOK_CHANGEABLE_AUTHOR.get();
 
         boolean canSign = canSign();
@@ -208,26 +209,26 @@ public class BookSigningScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         updateButtons();
 
         extractTransparentBackground(graphics);
 
         // Cover
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos, topPos,
+        graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos, topPos,
               0, 0, imageWidth, imageHeight, textureWidth, textureHeight, getTintColor());
 
         // Label
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos, topPos + 31,
+        graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos, topPos + 31,
               0, 180, imageWidth, 76, textureWidth, textureHeight);
 
         extractLabels(graphics);
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         // Stops blur from rendering
     }
 
@@ -259,7 +260,7 @@ public class BookSigningScreen extends Screen {
                         && !a.equals(Objects.requireNonNull(minecraft.player).getScoreboardName()));
             onSign.accept(new BookSignature(titleText.trim(), author));
             minecraft.getSoundManager().play(
-                  SimpleSoundInstance.forUI(Scholar.SoundEvents.BOOK_SIGNED.get(), 1f, 0.8f));
+                  SimpleSoundInstance.forUI(Holder.direct(Scholar.SoundEvents.BOOK_SIGNED.get()), 1f, 0.8f));
             onClose();
         }
     }

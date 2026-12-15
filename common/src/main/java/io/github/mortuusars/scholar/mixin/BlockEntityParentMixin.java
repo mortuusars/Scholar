@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.mortuusars.scholar.mixin.chiseled_bookshelf.ChiseledBookShelfBlockEntityMixin;
 import io.github.mortuusars.scholar.mixin.lectern.LecternBlockEntityMixin;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(BlockEntity.class)
 public abstract class BlockEntityParentMixin {
     @Shadow
-    public abstract CompoundTag saveCustomOnly(HolderLookup.Provider registries);
+    public abstract CompoundTag saveCustomOnly(HolderGetter.Provider registries);
 
     @ModifyReturnValue(method = "getUpdatePacket", at = @At("RETURN"))
     protected @Nullable Packet<ClientGamePacketListener> onGetUpdatePacket(@Nullable Packet<ClientGamePacketListener> original) {
@@ -29,7 +29,7 @@ public abstract class BlockEntityParentMixin {
     }
 
     @ModifyReturnValue(method = "getUpdateTag", at = @At("RETURN"))
-    protected CompoundTag onGetUpdateTag(CompoundTag original, @Local(argsOnly = true) HolderLookup.Provider registries) {
+    protected CompoundTag onGetUpdateTag(CompoundTag original, @Local(argsOnly = true) HolderGetter.Provider registries) {
         return original;
     }
 }

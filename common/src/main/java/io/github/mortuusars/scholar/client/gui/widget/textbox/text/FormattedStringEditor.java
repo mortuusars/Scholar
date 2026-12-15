@@ -8,6 +8,7 @@ import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -262,7 +263,7 @@ public class FormattedStringEditor {
                 SoundEvent sound = formatting.color() != null
                       ? Scholar.SoundEvents.INK.get()
                       : Scholar.SoundEvents.SCRIBBLE.get();
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1, 0.3f));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), 1, 0.3f));
             }
             return true;
         }
@@ -443,7 +444,7 @@ public class FormattedStringEditor {
     }
 
     protected int clampIndex(int index) {
-        return Mth.clamp(index, 0, length());
+        return Math.clamp(index, 0, length());
     }
 
     public enum CursorStep {

@@ -16,12 +16,12 @@ configurations {
 dependencies {
     neoForge("net.neoforged:neoforge:${neoforge_version}")
 
-    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
+    implementation(include("io.github.mortuusars.mortaar:mortaar-${minecraft_version}-neoforge:${mortaar_version}"))
 
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
-    localRuntime("net.mezzdev.config:mezz_config-${minecraft_version}-neoforge:${mezz_config_version}")
-
-    localRuntime("maven.modrinth:jade:${jade_version}+neoforge") { transitive = false }
+    localRuntime("net.mezzdev.config:mezz_config-${minecraft_version}-neoforge:${jei_mezz_config_version}") { transitive = false }
+    // localRuntime("maven.modrinth:jade:${jade_version}+neoforge") { transitive = false }
+    localRuntime("maven.modrinth:sodium:${sodium_version}-neoforge")
 
     common(project(path: ":common")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive = false }

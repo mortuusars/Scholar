@@ -46,8 +46,8 @@ public class InHandSpreadBookViewScreen extends SpreadBookViewScreen {
     protected void updateButtons() {
         super.updateButtons();
         int bookmarkedSpread = getBookAccess().getBookmarkedPage() / 2;
-        bookmarkButton.visible = currentSpread != 0 || bookmarkedSpread != 0;
-        if (bookmarkButton.visible) {
+        bookmarkButton.setVisible(currentSpread != 0 || bookmarkedSpread != 0);
+        if (bookmarkButton.isVisible()) {
             boolean isAtBookmarkedSpread = bookmarkedSpread == currentSpread;
             bookmarkButton.setExpanded(isAtBookmarkedSpread);
             bookmarkButton.setTooltip(Tooltip.create(

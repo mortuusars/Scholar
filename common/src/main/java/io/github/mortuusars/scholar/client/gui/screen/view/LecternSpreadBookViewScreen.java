@@ -105,26 +105,26 @@ public class LecternSpreadBookViewScreen extends SpreadBookViewScreen implements
 
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        renderPageTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        renderPageTooltip(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     @Override
-    protected void extractLeftPageNumber(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, int currentSpread, int color) {
-        if (isRightPage(getMenu().getPage()) && isHoveringOverLeftPageNumber(mouseX, mouseY)) {
+    protected void extractLeftPageNumber(GuiGraphicsExtractor graphics, int currentSpread, int color) {
+        if (isRightPage(getMenu().getPage()) && isHoveringOverLeftPageNumber(graphics.mouseX(), graphics.mouseY())) {
             color = textColor;
         }
-        super.extractLeftPageNumber(graphics, mouseX, mouseY, partialTick, currentSpread, color);
+        super.extractLeftPageNumber(graphics, currentSpread, color);
     }
 
     @Override
-    protected void extractRightPageNumber(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, int currentSpread, int color) {
+    protected void extractRightPageNumber(GuiGraphicsExtractor graphics, int currentSpread, int color) {
         int page = getMenu().getPage();
-        if (page < getPageCount() - 1 && isLeftPage(page) && isHoveringOverRightPageNumber(mouseX, mouseY)) {
+        if (page < getPageCount() - 1 && isLeftPage(page) && isHoveringOverRightPageNumber(graphics.mouseX(), graphics.mouseY())) {
             color = textColor;
         }
-        super.extractRightPageNumber(graphics, mouseX, mouseY, partialTick, currentSpread, color);
+        super.extractRightPageNumber(graphics, currentSpread, color);
     }
 
     protected void renderPageTooltip(GuiGraphicsExtractor graphics, int x, int y) {

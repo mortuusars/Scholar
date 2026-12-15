@@ -13,6 +13,7 @@ import io.github.mortuusars.scholar.client.util.Pos2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -20,7 +21,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 
@@ -172,10 +172,10 @@ public class TextBox extends AbstractWidget {
     // -- Render
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         FormattedStringDisplayCache displayCache = getDisplayCache();
 
-        renderLines(graphics, mouseX, mouseY, partialTick, displayCache.getLines(), getCurrentFontColor());
+        renderLines(graphics, displayCache.getLines(), getCurrentFontColor());
 
         int cursorColor = getCurrentFontColor();
         Formatting currentFormatting = getEditor().getFormattingAtCursor();
@@ -183,30 +183,30 @@ public class TextBox extends AbstractWidget {
             cursorColor = currentFormatting.color().getColor();
         }
 
-        renderCursor(graphics, mouseX, mouseY, partialTick, getEditor(), displayCache.getCursor(), cursorColor);
-        renderSelection(graphics, mouseX, mouseY, partialTick, displayCache.getSelection(), getCurrentSelectionColor());
+        renderCursor(graphics, getEditor(), displayCache.getCursor(), cursorColor);
+        renderSelection(graphics, displayCache.getSelection(), getCurrentSelectionColor());
 
-        getFormattingToolbar().render(graphics, mouseX, mouseY, partialTick);
+        getFormattingToolbar().render(graphics);
     }
 
-    public void renderLines(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, List<Line> lines, int color) {
+    public void renderLines(GuiGraphicsExtractor graphics, List<Line> lines, int color) {
         for (Line line : lines) {
             graphics.text(font, line.renderedString(), getX() + line.x(), getY() + line.y(), color, false);
         }
     }
 
-    public void renderSelection(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, List<Rect2i> selection, int color) {
+    public void renderSelection(GuiGraphicsExtractor graphics, List<Rect2i> selection, int color) {
         for (Rect2i rect : selection) {
             int x0 = getX() + rect.getX();
             int y0 = getY() + rect.getY();
             int x1 = x0 + rect.getWidth();
             int y1 = y0 + rect.getHeight();
-            graphics.fill(RenderPipelines.GUI_INVERT, x0, y0, x1, y1, 0xFFFFFFFF);
-            graphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, x0, y0, x1, y1, color);
+            graphics.fill(GuiPipeline.INVERT, x0, y0, x1, y1, 0xFFFFFFFF);
+            graphics.fill(GuiPipeline.TEXT_HIGHLIGHT, x0, y0, x1, y1, color);
         }
     }
 
-    public void renderCursor(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, FormattedStringEditor editor, Pos2i cursor, int color) {
+    public void renderCursor(GuiGraphicsExtractor graphics, FormattedStringEditor editor, Pos2i cursor, int color) {
         if (!isFocused()) return;
         if (editor.isSelecting()) return;
         if (System.currentTimeMillis() - lastActionTime > 200 && (System.currentTimeMillis() - lastActionTime) % 600 > 300) // Blinking

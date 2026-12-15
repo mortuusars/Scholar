@@ -3,6 +3,6 @@
     "description": "Books have color.",
     "pack_format": 84,
     "min_format": 84,
-    "max_format": 101
+    "max_format": 104.0
   }
 }

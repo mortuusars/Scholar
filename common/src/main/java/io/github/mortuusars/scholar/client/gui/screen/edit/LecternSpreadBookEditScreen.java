@@ -143,25 +143,25 @@ public class LecternSpreadBookEditScreen extends SpreadBookEditScreen implements
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        renderPageTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        renderPageTooltip(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     @Override
-    protected void extractLeftPageNumber(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, int currentSpread, int color) {
-        if (isRightPage(getMenu().getPage()) && isHoveringOverLeftPageNumber(mouseX, mouseY)) {
+    protected void extractLeftPageNumber(GuiGraphicsExtractor graphics, int currentSpread, int color) {
+        if (isRightPage(getMenu().getPage()) && isHoveringOverLeftPageNumber(graphics.mouseX(), graphics.mouseY())) {
             color = textColor;
         }
-        super.extractLeftPageNumber(graphics, mouseX, mouseY, partialTick, currentSpread, color);
+        super.extractLeftPageNumber(graphics, currentSpread, color);
     }
 
     @Override
-    protected void extractRightPageNumber(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, int currentSpread, int color) {
-        if (isLeftPage(getMenu().getPage()) && isHoveringOverRightPageNumber(mouseX, mouseY)) {
+    protected void extractRightPageNumber(GuiGraphicsExtractor graphics, int currentSpread, int color) {
+        if (isLeftPage(getMenu().getPage()) && isHoveringOverRightPageNumber(graphics.mouseX(), graphics.mouseY())) {
             color = textColor;
         }
-        super.extractRightPageNumber(graphics, mouseX, mouseY, partialTick, currentSpread, color);
+        super.extractRightPageNumber(graphics, currentSpread, color);
     }
 
     protected void renderPageTooltip(GuiGraphicsExtractor graphics, int x, int y) {

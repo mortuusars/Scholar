@@ -1,8 +1,7 @@
 package io.github.mortuusars.scholar.mixin.chiseled_bookshelf;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import io.github.mortuusars.scholar.mixin.BlockEntityParentMixin;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -33,7 +32,7 @@ public abstract class ChiseledBookShelfBlockEntityMixin extends BlockEntityParen
     }
 
     @Override
-    protected CompoundTag onGetUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+    protected CompoundTag onGetUpdateTag(CompoundTag tag, HolderGetter.Provider registries) {
         TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         ContainerHelper.saveAllItems(output, this.items, true);
         return output.buildResult();

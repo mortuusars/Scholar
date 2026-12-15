@@ -1,10 +1,10 @@
 package io.github.mortuusars.scholar.client.gui.widget;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 import java.util.function.Consumer;
@@ -49,9 +49,10 @@ public class ToggleImageButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
         WidgetSprites sprites = isOn() ? onSprites : this.sprites;
-        Identifier identifier = sprites.get(isActive(), isHoveredOrFocused());
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, identifier, getX(), getY(), width, height);
+        Identifier sprite = sprites.get(isActive(), isHovered() || isFocused());
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX(), getY(), width, height);
+
     }
 }

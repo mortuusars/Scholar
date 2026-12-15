@@ -9,6 +9,10 @@ import io.github.mortuusars.scholar.client.gui.screen.edit.LecternSpreadBookEdit
 import io.github.mortuusars.scholar.client.gui.screen.view.LecternSpreadBookViewScreen;
 import io.github.mortuusars.scholar.client.chiseled_bookshelf.ChiseledBookshelfColors;
 import io.github.mortuusars.scholar.client.resource.BuiltInResourcePacks;
+import io.github.mortuusars.scholar.menu.LecternSpreadBookEditMenu;
+import io.github.mortuusars.scholar.menu.LecternSpreadMenu;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
@@ -22,6 +26,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+import java.util.Objects;
 
 @SuppressWarnings("unused")
 @EventBusSubscriber(modid = Scholar.ID, value = Dist.CLIENT)
@@ -46,9 +53,18 @@ public class NeoForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(Scholar.MenuTypes.LECTERN_SPREAD_BOOK_VIEW.get(), LecternSpreadBookViewScreen::new);
-        event.register(Scholar.MenuTypes.LECTERN_SPREAD_BOOK_EDIT.get(), LecternSpreadBookEditScreen::new);
+    private static void registerClientRegistryEntries(RegisterEvent event) {
+        event.register(ClientRegistries.MENU_SCREEN, helper -> {
+            MenuScreens.ScreenConstructor<LecternSpreadMenu, LecternSpreadBookViewScreen> lecternViewScreenConstructor = LecternSpreadBookViewScreen::new;
+            helper.register(
+                  Objects.requireNonNull(BuiltInRegistries.MENU.getKey(Scholar.MenuTypes.LECTERN_SPREAD_BOOK_VIEW.get())),
+                  lecternViewScreenConstructor);
+
+            MenuScreens.ScreenConstructor<LecternSpreadBookEditMenu, LecternSpreadBookEditScreen> lecternEditScreenConstructor = LecternSpreadBookEditScreen::new;
+            helper.register(
+                  Objects.requireNonNull(BuiltInRegistries.MENU.getKey(Scholar.MenuTypes.LECTERN_SPREAD_BOOK_EDIT.get())),
+                  lecternEditScreenConstructor);
+        });
     }
 
     @SubscribeEvent
@@ -74,7 +90,7 @@ public class NeoForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRenderGuiPost(RenderGuiEvent.Post event) {
-        InWorldTooltip.extract(event.getGuiGraphics(), event.getPartialTick());
+    public static void onRenderGuiPost(RenderHudEvent.Post event) {
+        InWorldTooltip.extract(event.getGuiGraphics());
     }
 }

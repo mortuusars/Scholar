@@ -1,9 +1,9 @@
 package io.github.mortuusars.scholar.client.gui.widget;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -25,9 +25,9 @@ public class BookmarkButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int i, int j, float f) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
         WidgetSprites sprites = expanded ? expandedSprites : this.sprites;
-        Identifier sprite = sprites.get(isActive(), isHoveredOrFocused());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX(), getY(), width, height);
+        Identifier sprite = sprites.get(isActive(), isHovered() || isFocused());
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX(), getY(), width, height);
     }
 }

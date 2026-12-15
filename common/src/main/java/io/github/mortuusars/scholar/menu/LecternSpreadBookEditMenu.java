@@ -21,7 +21,7 @@ public class LecternSpreadBookEditMenu extends LecternSpreadMenu {
         super(containerId, lectern, lecternData, lecternPos);
     }
 
-    public static LecternSpreadBookEditMenu fromNetwork(int containerId, Inventory inventory, Lectern.Data data) {
+    public static LecternSpreadBookEditMenu fromNetwork(int containerId, Inventory inventory, Lectern.MenuData data) {
         return new LecternSpreadBookEditMenu(containerId, new SimpleContainer(data.book()),
               new SimpleContainerData(1), data.pos());
     }

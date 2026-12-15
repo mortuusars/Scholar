@@ -1,7 +1,7 @@
 package io.github.mortuusars.scholar.menu;
 
-import io.github.mortuusars.scholar.PlatformHelper;
-import io.github.mortuusars.scholar.Register;
+import io.github.mortuusars.mortaar.Platform;
+import io.github.mortuusars.mortaar.Registrar;
 import io.github.mortuusars.scholar.mixin.accessor.LecternBlockEntityAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -36,7 +36,7 @@ public class Lectern {
             }
         };
 
-        PlatformHelper.openMenu(player, menuProvider, new Lectern.Data(lecternBlockEntity.getBlockPos(), bookStack));
+        Platform.openMenu(player, menuProvider, new MenuData(lecternBlockEntity.getBlockPos(), bookStack));
     }
 
     public static void openBookEditMenu(ServerPlayer player, LecternBlockEntity lecternBlockEntity, ItemStack bookStack) {
@@ -54,18 +54,18 @@ public class Lectern {
             }
         };
 
-        PlatformHelper.openMenu(player, menuProvider, new Lectern.Data(lecternBlockEntity.getBlockPos(), bookStack));
+        Platform.openMenu(player, menuProvider, new MenuData(lecternBlockEntity.getBlockPos(), bookStack));
     }
 
-    public record Data(BlockPos pos, ItemStack book) implements Register.MenuData<Data> {
-        public static final StreamCodec<RegistryFriendlyByteBuf, Data> STREAM_CODEC = StreamCodec.composite(
-              BlockPos.STREAM_CODEC, Data::pos,
-              ItemStack.STREAM_CODEC, Data::book,
-              Data::new
+    public record MenuData(BlockPos pos, ItemStack book) implements Registrar.MenuData<MenuData> {
+        public static final StreamCodec<RegistryFriendlyByteBuf, MenuData> STREAM_CODEC = StreamCodec.composite(
+              BlockPos.STREAM_CODEC, MenuData::pos,
+              ItemStack.STREAM_CODEC, MenuData::book,
+              MenuData::new
         );
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, Data> streamCodec() {
+        public StreamCodec<RegistryFriendlyByteBuf, MenuData> streamCodec() {
             return STREAM_CODEC;
         }
     }

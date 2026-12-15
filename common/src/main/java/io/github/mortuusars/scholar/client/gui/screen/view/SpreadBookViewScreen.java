@@ -12,16 +12,15 @@ import io.github.mortuusars.scholar.client.util.FileDialogs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.*;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -73,7 +72,7 @@ public abstract class SpreadBookViewScreen extends SpreadBookScreen {
     @Override
     protected void updateButtons() {
         super.updateButtons();
-        exportBookButton.visible = isToolsVisible();
+        exportBookButton.setVisible(isToolsVisible());
         exportBookButton.active = IntStream.range(0, getBookAccess().getPageCount())
               .mapToObj(getBookAccess()::getPage)
               .anyMatch(text -> !text.getString().isEmpty());
@@ -85,7 +84,7 @@ public abstract class SpreadBookViewScreen extends SpreadBookScreen {
 
     public void setBookAccess(BookViewAccess bookViewAccess) {
         this.bookAccess = bookViewAccess;
-        this.currentSpread = Mth.clamp(this.currentSpread, 0, getSpreadCount());
+        this.currentSpread = Math.clamp(this.currentSpread, 0, getSpreadCount());
         this.cachedSpread = -1; // Forces cache update
     }
 
@@ -129,27 +128,27 @@ public abstract class SpreadBookViewScreen extends SpreadBookScreen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
         updateButtons();
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
         visitText(graphics.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.TOOLTIP_AND_CURSOR), Spread.Side.LEFT);
         visitText(graphics.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.TOOLTIP_AND_CURSOR), Spread.Side.RIGHT);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        extractBook(graphics, mouseX, mouseY, partialTick);
-        extractPageNumbers(graphics, mouseX, mouseY, partialTick, currentSpread);
-        extractTools(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        extractBook(graphics);
+        extractPageNumbers(graphics, currentSpread);
+        extractTools(graphics);
     }
 
     @Override
-    protected void extractBook(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBook(graphics, mouseX, mouseY, partialTick);
+    protected void extractBook(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBook(graphics);
         if (isToolsVisible()) {
             // Export button BG
-            graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos + 295, topPos + 14,
+            graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos + 295, topPos + 14,
                   0, 388, 23, 24, 512, 512, getTintColor());
         }
     }

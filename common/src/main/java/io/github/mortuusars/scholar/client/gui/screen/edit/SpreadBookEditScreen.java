@@ -23,12 +23,12 @@ import io.github.mortuusars.scholar.util.supporter.Supporters;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.*;
 import net.minecraft.server.network.Filterable;
@@ -212,22 +212,22 @@ public abstract class SpreadBookEditScreen extends SpreadBookScreen {
     protected void updateButtons() {
         super.updateButtons();
 
-        insertEmptyPageLeftButton.visible = isToolsVisible();
+        insertEmptyPageLeftButton.setVisible(isToolsVisible());
         insertEmptyPageLeftButton.active = canInsertEmptyPage(Spread.Side.LEFT);
-        insertEmptyPageRightButton.visible = isToolsVisible();
+        insertEmptyPageRightButton.setVisible(isToolsVisible());
         insertEmptyPageRightButton.active = canInsertEmptyPage(Spread.Side.RIGHT);
 
-        removePageLeftButton.visible = isToolsVisible();
+        removePageLeftButton.setVisible(isToolsVisible());
         removePageLeftButton.active = canRemovePage(Spread.Side.LEFT);
-        removePageRightButton.visible = isToolsVisible();
+        removePageRightButton.setVisible(isToolsVisible());
         removePageRightButton.active = canRemovePage(Spread.Side.RIGHT);
 
-        exportBookButton.visible = isToolsVisible();
+        exportBookButton.setVisible(isToolsVisible());
         exportBookButton.active = pages.stream().anyMatch(p -> !p.isEmpty());
-        importBookButton.visible = isToolsVisible();
+        importBookButton.setVisible(isToolsVisible());
 
         if (toggleGoldenSkinButton != null) {
-            toggleGoldenSkinButton.visible = isToolsVisible();
+            toggleGoldenSkinButton.setVisible(isToolsVisible());
             toggleGoldenSkinButton.active = canToggleGolden();
         }
     }
@@ -281,47 +281,47 @@ public abstract class SpreadBookEditScreen extends SpreadBookScreen {
     // -- Render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         updateButtons();
 
         extractTransparentBackground(graphics);
-        extractBook(graphics, mouseX, mouseY, partialTick);
-        extractPageNumbers(graphics, mouseX, mouseY, partialTick, currentSpread);
-        extractTools(graphics, mouseX, mouseY, partialTick);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        extractBook(graphics);
+        extractPageNumbers(graphics, currentSpread);
+        extractTools(graphics);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         // Stops blur from rendering
     }
 
     @Override
-    protected void extractBook(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBook(graphics, mouseX, mouseY, partialTick);
+    protected void extractBook(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBook(graphics);
 
         if (isToolsVisible()) {
             // Import/Export buttons BG
-            graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos + 295, topPos + 14, 0, 388,
+            graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos + 295, topPos + 14, 0, 388,
                   23, 48, 512, 512, getTintColor());
 
             // Toggle Golden Skin button BG
-            if (toggleGoldenSkinButton != null && toggleGoldenSkinButton.visible) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos - 23, topPos + 44, 0, 436,
+            if (toggleGoldenSkinButton != null && toggleGoldenSkinButton.isVisible()) {
+                graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos - 23, topPos + 44, 0, 436,
                       23, 23, 512, 512, getTintColor());
             }
         }
 
         // Enter Sign Mode button BG
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getTexture(), leftPos - 29, topPos + 14, 0, 360,
+        graphics.blit(GuiPipeline.TEXTURED, getTexture(), leftPos - 29, topPos + 14, 0, 360,
               29, 28, 512, 512, getTintColor());
     }
 
     @Override
-    protected void extractTools(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractTools(GuiGraphicsExtractor graphics) {
         int x = width - 12;
         int y = 6;
-        boolean isHovering = mouseX >= x - 3 && mouseX < x + 12 + 3 && mouseY >= y - 3 && mouseY < y + 12;
+        boolean isHovering = graphics.mouseX() >= x - 3 && graphics.mouseX() < x + 12 + 3 && graphics.mouseY() >= y - 3 && graphics.mouseY() < y + 12;
 
         int color = isHovering
               ? 0xFFFFFFFF
@@ -336,7 +336,7 @@ public abstract class SpreadBookEditScreen extends SpreadBookScreen {
             tooltip.add(Component.translatable("gui.scholar.tools.tooltip.paste_without_formatting"));
             tooltip.add(Component.translatable("gui.scholar.tools.tooltip.undo"));
             tooltip.add(Component.translatable("gui.scholar.tools.tooltip.redo"));
-            graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), mouseX, mouseY + 20);
+            graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), graphics.mouseX(), graphics.mouseY() + 20);
         }
     }
 

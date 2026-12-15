@@ -2,7 +2,6 @@ package io.github.mortuusars.scholar.client.chiseled_bookshelf;
 
 import io.github.mortuusars.scholar.Config;
 import io.github.mortuusars.scholar.client.gui.InWorldTooltip;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
@@ -17,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.OptionalInt;
 
 public class ChiseledBookshelfTooltip {
-    public static boolean extract(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static boolean extract(GuiGraphicsExtractor graphics) {
         if (!Config.Common.CHISELED_BOOKSHELF_TOOLTIP.get()) {
             return false;
         }
@@ -55,7 +54,7 @@ public class ChiseledBookshelfTooltip {
             return false;
         }
 
-        InWorldTooltip.renderItemTooltip(guiGraphics, deltaTracker, bookStack);
+        InWorldTooltip.renderItemTooltip(graphics, bookStack);
         return true;
     }
 }

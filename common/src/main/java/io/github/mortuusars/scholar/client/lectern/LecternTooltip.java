@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class LecternTooltip {
-    public static boolean extract(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static boolean extract(GuiGraphicsExtractor graphics) {
         if (!Config.Common.LECTERN_TOOLTIP.get()) {
             return false;
         }
@@ -32,7 +32,7 @@ public class LecternTooltip {
             return false;
         }
 
-        InWorldTooltip.renderItemTooltip(guiGraphics, deltaTracker, bookStack);
+        InWorldTooltip.renderItemTooltip(graphics, bookStack);
         return true;
     }
 }
